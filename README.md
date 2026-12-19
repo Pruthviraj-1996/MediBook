@@ -30,7 +30,5 @@ A React + JavaScript + CSS frontend prototype for the MedCore HMS assignment.
 ## Demo behavior
 This version uses mock data only. Add/edit actions work in local React state for demonstration, but there is no PostgreSQL, NestJS API, authentication server, payment gateway, WebSocket server, or external email/SMS integration.
 
-## Assignment alignment
-The frontend covers the core UI areas from the supplied MedCore HMS PRD: role-oriented dashboard layout, appointments, patients, doctors, laboratory, pharmacy, billing, analytics-style dashboard widgets, responsive UI, and reusable React components.
-
-The PRD's approved production stack is Next.js 15, React 19, TypeScript, Tailwind, and related libraries; this prototype intentionally uses React + JavaScript + CSS as a beginner-friendly frontend first pass.
+## Author
+Pruthviraj
