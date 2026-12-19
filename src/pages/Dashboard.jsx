@@ -1,9 +1,15 @@
-import { dashboardStats, appointmentTrend, appointmentsSeed, departmentOccupancy, activities } from '../data/mockData'
-import StatCard from '../components/StatCard'
-import StatusBadge from '../components/StatusBadge'
+import {
+  dashboardStats,
+  appointmentTrend,
+  appointmentsSeed,
+  departmentOccupancy,
+  activities,
+} from "../data/mockData";
+import StatCard from "../components/StatCard";
+import StatusBadge from "../components/StatusBadge";
 
 export default function Dashboard() {
-  const maxCount = Math.max(...appointmentTrend.map((item) => item.count))
+  const maxCount = Math.max(...appointmentTrend.map((item) => item.count));
 
   return (
     <>
@@ -29,7 +35,9 @@ export default function Dashboard() {
               <h3>Today's Appointments</h3>
               <p>Upcoming patient visits</p>
             </div>
-            <a className="text-link" href="/appointments">View all</a>
+            <a className="text-link" href="/appointments">
+              View all
+            </a>
           </div>
 
           <div className="table-wrap">
@@ -50,7 +58,9 @@ export default function Dashboard() {
                     <td className="strong-cell">{item.patient}</td>
                     <td>{item.doctor}</td>
                     <td>{item.department}</td>
-                    <td><StatusBadge value={item.status} /></td>
+                    <td>
+                      <StatusBadge value={item.status} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -100,7 +110,10 @@ export default function Dashboard() {
                   <strong>{item.value}%</strong>
                 </div>
                 <div className="progress-track">
-                  <div className="progress-fill" style={{ width: `${item.value}%` }} />
+                  <div
+                    className="progress-fill"
+                    style={{ width: `${item.value}%` }}
+                  />
                 </div>
               </div>
             ))}
@@ -117,11 +130,16 @@ export default function Dashboard() {
 
           <div className="activity-list">
             {activities.map((activity) => (
-              <div className="activity-item" key={`${activity.title}-${activity.time}`}>
+              <div
+                className="activity-item"
+                key={`${activity.title}-${activity.time}`}
+              >
                 <div className="activity-dot" />
                 <div>
                   <div className="activity-title">{activity.title}</div>
-                  <div className="activity-detail">{activity.detail} • {activity.time}</div>
+                  <div className="activity-detail">
+                    {activity.detail} • {activity.time}
+                  </div>
                 </div>
               </div>
             ))}
@@ -129,7 +147,9 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <div className="footer-note">© 2026 MedCore HMS • Frontend demo with mock data</div>
+      <div className="footer-note">
+        © 2026 MedCore HMS • Frontend demo with mock data
+      </div>
     </>
-  )
+  );
 }

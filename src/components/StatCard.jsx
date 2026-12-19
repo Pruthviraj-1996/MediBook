@@ -1,4 +1,4 @@
-export default function StatCard({ icon, label, value, note, tone = 'blue' }) {
+export default function StatCard({ icon, label, value, note, tone = "blue" }) {
   return (
     <div className="stat-card">
       <div className={`stat-icon tone-${tone}`}>{icon}</div>
@@ -8,5 +8,5 @@ export default function StatCard({ icon, label, value, note, tone = 'blue' }) {
         <div className={`stat-note note-${tone}`}>{note}</div>
       </div>
     </div>
-  )
+  );
 }

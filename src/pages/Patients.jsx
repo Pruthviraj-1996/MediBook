@@ -1,36 +1,50 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import PageHeader from '../components/PageHeader'
-import StatusBadge from '../components/StatusBadge'
-import { patientsSeed } from '../data/mockData'
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import PageHeader from "../components/PageHeader";
+import StatusBadge from "../components/StatusBadge";
+import { patientsSeed } from "../data/mockData";
 
 export default function Patients() {
-  const [patients, setPatients] = useState(patientsSeed)
-  const [query, setQuery] = useState('')
-  const [showForm, setShowForm] = useState(false)
-  const [form, setForm] = useState({ name: '', age: '', gender: 'Female', phone: '', department: 'General Medicine', blood: 'O+' })
+  const [patients, setPatients] = useState(patientsSeed);
+  const [query, setQuery] = useState("");
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    age: "",
+    gender: "Female",
+    phone: "",
+    department: "General Medicine",
+    blood: "O+",
+  });
 
   const filtered = useMemo(() => {
-    const q = query.toLowerCase().trim()
-    if (!q) return patients
+    const q = query.toLowerCase().trim();
+    if (!q) return patients;
     return patients.filter((p) =>
       [p.id, p.name, p.phone, p.department].some((value) =>
         String(value).toLowerCase().includes(q),
       ),
-    )
-  }, [patients, query])
+    );
+  }, [patients, query]);
 
   function addPatient(event) {
-    event.preventDefault()
+    event.preventDefault();
     const next = {
       id: `P-${1000 + patients.length + 1}`,
       ...form,
       age: Number(form.age),
-      status: 'Active',
-    }
-    setPatients((current) => [next, ...current])
-    setForm({ name: '', age: '', gender: 'Female', phone: '', department: 'General Medicine', blood: 'O+' })
-    setShowForm(false)
+      status: "Active",
+    };
+    setPatients((current) => [next, ...current]);
+    setForm({
+      name: "",
+      age: "",
+      gender: "Female",
+      phone: "",
+      department: "General Medicine",
+      blood: "O+",
+    });
+    setShowForm(false);
   }
 
   return (
@@ -38,7 +52,11 @@ export default function Patients() {
       <PageHeader
         title="Patient Registry"
         description={`${filtered.length} patient records`}
-        action={<button className="primary-button" onClick={() => setShowForm(true)}>+ Add Patient</button>}
+        action={
+          <button className="primary-button" onClick={() => setShowForm(true)}>
+            + Add Patient
+          </button>
+        }
       />
 
       <div className="panel">
@@ -76,18 +94,19 @@ export default function Patients() {
                 <tr key={patient.id}>
                   <td>{patient.id}</td>
                   <td className="strong-cell">
-                    <Link
-                      className="table-link"
-                      to={`/patients/${patient.id}`}
-                    >
+                    <Link className="table-link" to={`/patients/${patient.id}`}>
                       {patient.name}
                     </Link>
                   </td>
-                  <td>{patient.age} / {patient.gender}</td>
+                  <td>
+                    {patient.age} / {patient.gender}
+                  </td>
                   <td>{patient.phone}</td>
                   <td>{patient.department}</td>
                   <td>{patient.blood}</td>
-                  <td><StatusBadge value={patient.status} /></td>
+                  <td>
+                    <StatusBadge value={patient.status} />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -103,21 +122,39 @@ export default function Patients() {
                 <h3>Register Patient</h3>
                 <p>Create a new patient record.</p>
               </div>
-              <button className="icon-button subtle" onClick={() => setShowForm(false)}>✕</button>
+              <button
+                className="icon-button subtle"
+                onClick={() => setShowForm(false)}
+              >
+                ✕
+              </button>
             </div>
 
             <form onSubmit={addPatient} className="form-grid">
               <label>
                 Full name
-                <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                <input
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                />
               </label>
               <label>
                 Age
-                <input required type="number" min="0" value={form.age} onChange={(e) => setForm({ ...form, age: e.target.value })} />
+                <input
+                  required
+                  type="number"
+                  min="0"
+                  value={form.age}
+                  onChange={(e) => setForm({ ...form, age: e.target.value })}
+                />
               </label>
               <label>
                 Gender
-                <select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })}>
+                <select
+                  value={form.gender}
+                  onChange={(e) => setForm({ ...form, gender: e.target.value })}
+                >
                   <option>Female</option>
                   <option>Male</option>
                   <option>Other</option>
@@ -125,11 +162,20 @@ export default function Patients() {
               </label>
               <label>
                 Phone
-                <input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                <input
+                  required
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                />
               </label>
               <label>
                 Department
-                <select value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })}>
+                <select
+                  value={form.department}
+                  onChange={(e) =>
+                    setForm({ ...form, department: e.target.value })
+                  }
+                >
                   <option>General Medicine</option>
                   <option>Cardiology</option>
                   <option>Orthopedics</option>
@@ -139,7 +185,10 @@ export default function Patients() {
               </label>
               <label>
                 Blood group
-                <select value={form.blood} onChange={(e) => setForm({ ...form, blood: e.target.value })}>
+                <select
+                  value={form.blood}
+                  onChange={(e) => setForm({ ...form, blood: e.target.value })}
+                >
                   <option>O+</option>
                   <option>O-</option>
                   <option>A+</option>
@@ -152,7 +201,13 @@ export default function Patients() {
               </label>
 
               <div className="form-actions">
-                <button type="button" className="secondary-button" onClick={() => setShowForm(false)}>Cancel</button>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => setShowForm(false)}
+                >
+                  Cancel
+                </button>
                 <button className="primary-button">Save Patient</button>
               </div>
             </form>
@@ -160,5 +215,5 @@ export default function Patients() {
         </div>
       )}
     </>
-  )
+  );
 }

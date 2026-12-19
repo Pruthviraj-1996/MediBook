@@ -1,6 +1,6 @@
-import { Outlet } from 'react-router-dom'
-import Sidebar from './Sidebar'
-import Topbar from './Topbar'
+import { Outlet } from "react-router-dom";
+import Sidebar from "./Sidebar";
+import Topbar from "./Topbar";
 
 export default function Layout() {
   return (
@@ -13,5 +13,5 @@ export default function Layout() {
         </div>
       </main>
     </div>
-  )
+  );
 }

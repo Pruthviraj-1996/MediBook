@@ -1,12 +1,12 @@
-import { Link, useParams } from 'react-router-dom'
-import { patientsSeed } from '../data/mockData'
-import StatusBadge from '../components/StatusBadge'
+import { Link, useParams } from "react-router-dom";
+import { patientsSeed } from "../data/mockData";
+import StatusBadge from "../components/StatusBadge";
 
 function PatientDetails() {
-  const { id } = useParams()
+  const { id } = useParams();
 
   const patient =
-    patientsSeed.find((item) => item.id === id) || patientsSeed[0]
+    patientsSeed.find((item) => item.id === id) || patientsSeed[0];
 
   return (
     <div>
@@ -17,15 +17,13 @@ function PatientDetails() {
       </div>
 
       <section className="patient-profile-banner">
-        <div className="patient-avatar-large">
-          {patient.name.charAt(0)}
-        </div>
+        <div className="patient-avatar-large">{patient.name.charAt(0)}</div>
 
         <div className="patient-profile-copy">
           <div className="eyebrow">PATIENT PROFILE</div>
           <h2>{patient.name}</h2>
           <p>
-            {patient.id} • {patient.age} years • {patient.gender} • Blood group{' '}
+            {patient.id} • {patient.age} years • {patient.gender} • Blood group{" "}
             {patient.blood}
           </p>
         </div>
@@ -231,7 +229,7 @@ function PatientDetails() {
         </div>
       </section>
     </div>
-  )
+  );
 }
 
-export default PatientDetails
+export default PatientDetails;

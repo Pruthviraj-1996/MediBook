@@ -1,20 +1,23 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
-  const navigate = useNavigate()
-  const [email, setEmail] = useState('admin@medcore.demo')
-  const [password, setPassword] = useState('admin123')
-  const [error, setError] = useState('')
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("admin@medcore.demo");
+  const [password, setPassword] = useState("admin123");
+  const [error, setError] = useState("");
 
   function submit(event) {
-    event.preventDefault()
+    event.preventDefault();
     if (!email || !password) {
-      setError('Enter both email and password.')
-      return
+      setError("Enter both email and password.");
+      return;
     }
-    localStorage.setItem('medcore-demo-user', JSON.stringify({ email, role: 'Hospital Administrator' }))
-    navigate('/')
+    localStorage.setItem(
+      "medcore-demo-user",
+      JSON.stringify({ email, role: "Hospital Administrator" }),
+    );
+    navigate("/");
   }
 
   return (
@@ -29,22 +32,34 @@ export default function Login() {
         </div>
 
         <h1>Welcome back</h1>
-        <p className="login-subtitle">Sign in to access your hospital dashboard.</p>
+        <p className="login-subtitle">
+          Sign in to access your hospital dashboard.
+        </p>
 
         <form onSubmit={submit} className="login-form">
           <label>
             Email
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </label>
 
           <label>
             Password
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </label>
 
           {error && <div className="form-error">{error}</div>}
 
-          <button className="primary-button large" type="submit">Sign in</button>
+          <button className="primary-button large" type="submit">
+            Sign in
+          </button>
         </form>
 
         <div className="demo-credentials">
@@ -56,14 +71,26 @@ export default function Login() {
         <div className="login-side-inner">
           <div className="eyebrow">MEDCORE HMS</div>
           <h2>One workspace for hospital operations.</h2>
-          <p>Patients, appointments, doctors, lab, pharmacy and billing — connected in one frontend experience.</p>
+          <p>
+            Patients, appointments, doctors, lab, pharmacy and billing —
+            connected in one frontend experience.
+          </p>
           <div className="login-feature-grid">
-            <div><strong>9</strong><span>Role model supported</span></div>
-            <div><strong>7</strong><span>Core modules</span></div>
-            <div><strong>24/7</strong><span>Workflow ready</span></div>
+            <div>
+              <strong>9</strong>
+              <span>Role model supported</span>
+            </div>
+            <div>
+              <strong>7</strong>
+              <span>Core modules</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Workflow ready</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

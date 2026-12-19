@@ -1,16 +1,16 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink } from "react-router-dom";
 
 const menu = [
-  { label: 'Dashboard', to: '/', icon: '▣' },
-  { label: 'Appointments', to: '/appointments', icon: '◫' },
-  { label: 'Patients', to: '/patients', icon: '♙' },
-  { label: 'Doctors', to: '/doctors', icon: '⚕' },
-  { label: 'Laboratory', to: '/laboratory', icon: '🧪' },
-  { label: 'Pharmacy', to: '/pharmacy', icon: '💊' },
-  { label: 'Billing', to: '/billing', icon: '₹' },
-  { label: 'Prescriptions', to: '/prescriptions', icon: '▤' },
-  { label: 'Notifications', to: '/notifications', icon: '🔔' },
-]
+  { label: "Dashboard", to: "/", icon: "▣" },
+  { label: "Appointments", to: "/appointments", icon: "◫" },
+  { label: "Patients", to: "/patients", icon: "♙" },
+  { label: "Doctors", to: "/doctors", icon: "⚕" },
+  { label: "Laboratory", to: "/laboratory", icon: "🧪" },
+  { label: "Pharmacy", to: "/pharmacy", icon: "💊" },
+  { label: "Billing", to: "/billing", icon: "₹" },
+  { label: "Prescriptions", to: "/prescriptions", icon: "▤" },
+  { label: "Notifications", to: "/notifications", icon: "🔔" },
+];
 
 export default function Sidebar() {
   return (
@@ -30,9 +30,9 @@ export default function Sidebar() {
           <NavLink
             key={item.to}
             to={item.to}
-            end={item.to === '/'}
+            end={item.to === "/"}
             className={({ isActive }) =>
-              isActive ? 'sidebar-link active' : 'sidebar-link'
+              isActive ? "sidebar-link active" : "sidebar-link"
             }
           >
             <span className="sidebar-icon">{item.icon}</span>
@@ -43,9 +43,7 @@ export default function Sidebar() {
       <NavLink
         to="/doctor-dashboard"
         className={({ isActive }) =>
-          isActive
-            ? 'sidebar-link active'
-            : 'sidebar-link'
+          isActive ? "sidebar-link active" : "sidebar-link"
         }
       >
         <span className="sidebar-icon">🩺</span>
@@ -56,9 +54,7 @@ export default function Sidebar() {
       <NavLink
         to="/patient-portal"
         className={({ isActive }) =>
-          isActive
-            ? 'sidebar-link active'
-            : 'sidebar-link'
+          isActive ? "sidebar-link active" : "sidebar-link"
         }
       >
         <span className="sidebar-icon">👤</span>
@@ -68,7 +64,7 @@ export default function Sidebar() {
       <NavLink
         to="/settings"
         className={({ isActive }) =>
-          isActive ? 'sidebar-link active' : 'sidebar-link'
+          isActive ? "sidebar-link active" : "sidebar-link"
         }
       >
         <span className="sidebar-icon">⚙</span>
@@ -80,5 +76,5 @@ export default function Sidebar() {
         <span>Logout</span>
       </button>
     </aside>
-  )
+  );
 }
